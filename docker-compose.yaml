@@ -1,0 +1,11 @@
+services:
+  ddns:
+    build:
+      context: .
+    image: ddns:latest
+    container_name: ddns
+    restart: unless-stopped
+    env_file:
+      - ./configs/.env
+    volumes:
+      - ./configs/.env:/app/configs/.env:ro
